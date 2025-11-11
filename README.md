@@ -1,6 +1,6 @@
-# 我的私人博客
+# 我的个人博客
 
-这是一个私密的个人博客网站，只有我可以访问。
+这是一个使用 GitHub Pages 搭建的个人博客网站。
 
 ## 项目结构
 
@@ -16,64 +16,50 @@ my-blog/
 └── README.md         # 项目说明
 ```
 
-## 部署为私人网页（只有你可以访问）
+## 部署到 GitHub Pages
 
-**重要提示**：GitHub Pages 的免费版本只支持公开网站。要创建私人博客，你需要：
+### 步骤 1：创建 GitHub 仓库
 
-### 选项 1：GitHub Pro + Private Repository（推荐）
+1. 访问：https://github.com/new
+2. 填写信息：
+   - **Repository name**：`HugePeter22.github.io`（必须完全一致）
+   - **Description**：我的个人博客
+   - **Public**：选择 Public（公开）
+   - ⚠️ **不要勾选** "Add a README file"、".gitignore" 或 "license"
+3. 点击 **Create repository**
 
-1. **升级到 GitHub Pro**
-   - 访问：https://github.com/settings/billing/summary
-   - 升级到 GitHub Pro（学生免费，其他用户约 $4/月）
-   - Pro 版本支持私有仓库使用 GitHub Pages
+### 步骤 2：推送代码
 
-2. **创建私有仓库**
-   - 访问：https://github.com/new
-   - 仓库名：`HugePeter22.github.io` 或任意名称
-   - **重要**：选择 **Private**（私有）
-   - 点击 "Create repository"
-
-3. **推送代码**
-   ```bash
-   cd C:\my-blog
-   git push -u origin main
-   ```
-
-4. **启用 GitHub Pages（私有访问）**
-   - 进入仓库 Settings → Pages
-   - Source 选择 `main` 分支
-   - Visibility 选择 **Private**（只有你能访问）
-   - 保存后网站只有你登录 GitHub 后才能访问
-
-### 选项 2：本地运行（完全私密）
-
-如果不想使用 GitHub Pages，可以只在本地电脑运行博客：
+创建仓库后，在命令行运行：
 
 ```bash
-# 进入博客目录
 cd C:\my-blog
-
-# 使用 Python 启动本地服务器
-python -m http.server 8000
+git push -u origin main
 ```
 
-然后在浏览器访问：`http://localhost:8000`
+推送时会要求输入凭据：
+- **Username**：`HugePeter22`
+- **Password**：使用 Personal Access Token（不是 GitHub 密码）
 
-**优点**：
-- 完全私密，只在你的电脑上
-- 无需付费
-- 无需 GitHub Pro
+#### 如何获取 Personal Access Token：
+1. 访问：https://github.com/settings/tokens/new
+2. Note：填写 "Blog deployment"
+3. Expiration：选择过期时间（建议 90 days）
+4. 勾选权限：`repo`（全部子选项）
+5. 点击 **Generate token**
+6. **立即复制** token（只显示一次）
 
-**缺点**：
-- 只能在本地电脑访问
-- 需要手动启动服务器
+### 步骤 3：等待上线
 
-### 选项 3：使用密码保护的静态托管服务
+- 推送成功后，等待 1-3 分钟
+- 你的博客会自动在 `https://hugepeter22.github.io` 上线
+- 无需额外配置！
 
-使用其他支持密码保护的服务：
-- **Vercel**：免费，支持密码保护
-- **Netlify**：免费，支持基本认证
-- **Cloudflare Pages**：免费，可配置访问规则
+### 验证部署状态
+
+在仓库页面：
+- 点击 **Actions** 标签查看构建进度
+- 构建成功后即可访问你的博客
 
 ## 更新博客内容
 
