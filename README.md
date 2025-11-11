@@ -1,6 +1,6 @@
-# 我的个人博客
+# 我的私人博客
 
-这是一个使用 GitHub Pages 搭建的静态博客网站。
+这是一个私密的个人博客网站，只有我可以访问。
 
 ## 项目结构
 
@@ -16,63 +16,64 @@ my-blog/
 └── README.md         # 项目说明
 ```
 
-## 部署到 GitHub Pages
+## 部署为私人网页（只有你可以访问）
 
-### 方法一：使用 username.github.io 仓库（推荐）
+**重要提示**：GitHub Pages 的免费版本只支持公开网站。要创建私人博客，你需要：
 
-1. **创建 GitHub 仓库**
-   - 在 GitHub 上创建一个新仓库
-   - 仓库名必须是：`你的用户名.github.io`
-   - 例如：如果你的用户名是 `zhangsan`，仓库名就是 `zhangsan.github.io`
+### 选项 1：GitHub Pro + Private Repository（推荐）
 
-2. **推送代码到 GitHub**
+1. **升级到 GitHub Pro**
+   - 访问：https://github.com/settings/billing/summary
+   - 升级到 GitHub Pro（学生免费，其他用户约 $4/月）
+   - Pro 版本支持私有仓库使用 GitHub Pages
+
+2. **创建私有仓库**
+   - 访问：https://github.com/new
+   - 仓库名：`HugePeter22.github.io` 或任意名称
+   - **重要**：选择 **Private**（私有）
+   - 点击 "Create repository"
+
+3. **推送代码**
    ```bash
-   # 进入项目目录
-   cd my-blog
-
-   # 添加所有文件到暂存区
-   git add .
-
-   # 提交更改
-   git commit -m "Initial commit: 创建个人博客"
-
-   # 确保在 main 分支
-   git branch -M main
-
-   # 添加远程仓库（替换为你的仓库地址）
-   git remote add origin https://github.com/你的用户名/你的用户名.github.io.git
-
-   # 推送到 GitHub
+   cd C:\my-blog
    git push -u origin main
    ```
 
-3. **自动上线**
-   - 推送成功后，等待几分钟
-   - 你的网站会自动在 `https://你的用户名.github.io` 上线
-   - 无需额外配置！
+4. **启用 GitHub Pages（私有访问）**
+   - 进入仓库 Settings → Pages
+   - Source 选择 `main` 分支
+   - Visibility 选择 **Private**（只有你能访问）
+   - 保存后网站只有你登录 GitHub 后才能访问
 
-### 方法二：使用普通仓库名
+### 选项 2：本地运行（完全私密）
 
-1. **创建 GitHub 仓库**
-   - 在 GitHub 上创建一个新仓库
-   - 仓库名可以是任意名称，例如：`my-blog`
+如果不想使用 GitHub Pages，可以只在本地电脑运行博客：
 
-2. **推送代码到 GitHub**
-   ```bash
-   cd my-blog
-   git add .
-   git commit -m "Initial commit: 创建个人博客"
-   git branch -M main
-   git remote add origin https://github.com/你的用户名/my-blog.git
-   git push -u origin main
-   ```
+```bash
+# 进入博客目录
+cd C:\my-blog
 
-3. **启用 GitHub Pages**
-   - 在 GitHub 仓库页面，点击 **Settings**（设置）
-   - 在左侧菜单中找到 **Pages**
-   - 在 **Source** 部分，选择 **main** 分支
-   - 点击 **Save**（保存）
-   - 等待几分钟，你的网站会在 `https://你的用户名.github.io/my-blog` 上线
+# 使用 Python 启动本地服务器
+python -m http.server 8000
+```
+
+然后在浏览器访问：`http://localhost:8000`
+
+**优点**：
+- 完全私密，只在你的电脑上
+- 无需付费
+- 无需 GitHub Pro
+
+**缺点**：
+- 只能在本地电脑访问
+- 需要手动启动服务器
+
+### 选项 3：使用密码保护的静态托管服务
+
+使用其他支持密码保护的服务：
+- **Vercel**：免费，支持密码保护
+- **Netlify**：免费，支持基本认证
+- **Cloudflare Pages**：免费，可配置访问规则
 
 ## 更新博客内容
 
